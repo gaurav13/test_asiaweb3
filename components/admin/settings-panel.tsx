@@ -160,7 +160,7 @@ export function SettingsPanel({ settings }: { settings: SiteSettings }) {
             Manage logos, search engine metadata, and social sharing.
           </p>
         </div>
-        <Button onClick={save} disabled={isPending} className="rounded-full bg-navy text-white hover:bg-navy/90">
+        <Button onClick={save} disabled={isPending} className="rounded-full bg-navy text-white hover:bg-awaj-red">
           {isPending ? "Saving..." : "Save changes"}
         </Button>
       </div>

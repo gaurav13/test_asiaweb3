@@ -107,7 +107,7 @@ function ResetPasswordForm() {
               </p>
             ) : null}
 
-            <Button type="submit" disabled={loading} className="w-full rounded-full bg-navy text-white hover:bg-navy/90">
+            <Button type="submit" disabled={loading} className="w-full rounded-full bg-navy text-white hover:bg-awaj-red">
               {loading ? "Updating..." : "Reset password"}
             </Button>
           </form>

@@ -11,7 +11,7 @@
   --font-heading: var(--font-stack);
   --font-serif: var(--font-stack);
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback', monospace;
-  --color-ivory: #f8f4ec;
+  --color-ivory: #f8fafc;
   --color-mist: #f4f6f9;
   --color-ink: #111827;
   --color-body: #374151;
@@ -20,7 +20,7 @@
   --color-navy-soft: #1e3a68;
   --color-navy-text: #10243d;
   --color-gold: #b99355;
-  --color-beige: #efe5d4;
+  --color-beige: #e8edf4;
   --color-awaj-red: #d71920;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -81,7 +81,7 @@
   --leading-body: 1.65;
   --leading-ui: 1.4;
 
-  --background: #f8f4ec;
+  --background: #f8fafc;
   --foreground: #374151;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);

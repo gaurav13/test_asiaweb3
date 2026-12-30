@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/awaj/site-header"
 import { Hero } from "@/components/awaj/hero"
 import { AboutImpact } from "@/components/awaj/about-impact"
 import { LatestUpdates } from "@/components/awaj/latest-updates"
+import { FocusAreas } from "@/components/awaj/focus-areas"
 import { getHomeFeed } from "@/app/actions/feed"
 import { GrowthJourney } from "@/components/awaj/growth-journey"
 import { Programs } from "@/components/awaj/programs"
@@ -32,8 +33,18 @@ export default async function Page() {
       <AdSlot page="home" placement="top" className="px-5 pt-6 lg:px-10" />
       {/* Hero carousel pulls the latest published events, news, videos and galleries from the CMS. */}
       <Hero posts={feed.hero} />
-      <AboutImpact />
-      <LatestUpdates posts={feed.latest} />
+      {/* Mobile follows the app-style order (Latest, About, Focus Areas); desktop keeps About before Latest. */}
+      <div className="flex flex-col">
+        <div className="order-2 lg:order-1">
+          <AboutImpact />
+        </div>
+        <div className="order-1 lg:order-2">
+          <LatestUpdates posts={feed.latest} />
+        </div>
+        <div className="order-3">
+          <FocusAreas />
+        </div>
+      </div>
       <div className="mx-auto max-w-[1280px] px-5 pb-4 pt-10 lg:px-10 lg:pb-6 lg:pt-16">
         <InstitutionsStrip />
       </div>

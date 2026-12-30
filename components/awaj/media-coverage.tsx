@@ -169,7 +169,7 @@ export function MediaCoverage({
           </div>
           <Link
             href={ctaHref}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-awaj-red"
           >
             View all media coverage
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

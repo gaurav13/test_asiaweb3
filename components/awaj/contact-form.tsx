@@ -75,7 +75,7 @@ export function ContactForm({ member }: { member?: string }) {
         <Button
           type="button"
           onClick={() => setSuccess(false)}
-          className="mt-6 rounded-full bg-navy px-6 text-white hover:opacity-90"
+          className="mt-6 rounded-full bg-navy px-6 text-white hover:bg-awaj-red"
         >
           Send another message
         </Button>
@@ -179,7 +179,7 @@ export function ContactForm({ member }: { member?: string }) {
       <Button
         type="submit"
         disabled={pending}
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-navy py-6 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90 sm:w-auto sm:px-8"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-navy py-6 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-awaj-red sm:w-auto sm:px-8"
       >
         <Send className="h-4 w-4 text-gold" />
         {pending ? "Sending..." : "Send message"}

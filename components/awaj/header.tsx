@@ -124,13 +124,16 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
           <LanguageToggle />
           <Link
             href="/membership"
-            className="type-button group inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-primary-foreground transition-opacity hover:opacity-90"
+            className="type-button group inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-primary-foreground transition-colors hover:bg-awaj-red"
           >
             Join AWAJ
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
+        <div className="ml-auto mr-2 xl:hidden">
+          <LanguageToggle />
+        </div>
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -190,7 +193,7 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
               <Link
                 href="/membership"
                 onClick={closeMobile}
-                className="type-button inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-primary-foreground"
+                className="type-button inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-primary-foreground transition-colors hover:bg-awaj-red"
               >
                 Join AWAJ
                 <ArrowRight aria-hidden className="size-4" />

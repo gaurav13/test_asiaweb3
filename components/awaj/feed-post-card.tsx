@@ -8,7 +8,7 @@ type Props = {
   post: FeedPost
   onPlayVideo?: (post: FeedPost) => void
   /** Hero cards get the social header and share action; grid cards stay compact. */
-  variant?: "hero" | "grid"
+  variant?: "hero" | "grid" | "social"
   /** Defer image loading for posts that are not initially visible. */
   eager?: boolean
 }
@@ -70,7 +70,7 @@ function PostMedia({ post, eager, onPlayVideo }: { post: FeedPost; eager?: boole
 function PostCta({ post, onPlayVideo, compact }: { post: FeedPost; onPlayVideo?: (p: FeedPost) => void; compact?: boolean }) {
   const cls = compact
     ? "type-button group inline-flex items-center gap-1.5 text-navy hover:underline"
-    : "type-button group inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-primary-foreground transition-opacity hover:opacity-90"
+    : "type-button group inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-primary-foreground transition-colors hover:bg-awaj-red"
   const arrow = <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
 
   if (post.kind === "video" && post.youtubeId && onPlayVideo) {
@@ -100,6 +100,37 @@ function PostCta({ post, onPlayVideo, compact }: { post: FeedPost; onPlayVideo?:
 }
 
 export function FeedPostCard({ post, onPlayVideo, variant = "grid", eager }: Props) {
+  if (variant === "social") {
+    return (
+      <article className="flex h-full flex-col gap-3 rounded-2xl border border-navy/10 bg-card p-4 shadow-sm">
+        <header className="flex items-center gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-navy/10 bg-mist">
+            <img src="/icon.svg" alt="" aria-hidden className="size-6" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="type-button text-ink">AWAJ</p>
+            <p className="type-caption">{post.postedLabel}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => sharePost(post)}
+            aria-label={`Share: ${post.title}`}
+            className="flex size-10 items-center justify-center rounded-full text-subtle transition-colors hover:bg-mist hover:text-navy"
+          >
+            <Share2 aria-hidden className="size-4" />
+          </button>
+        </header>
+        <h3 className="type-post line-clamp-3 text-pretty font-medium text-ink">{post.title}</h3>
+        <div className="overflow-hidden rounded-xl">
+          <PostMedia post={post} onPlayVideo={onPlayVideo} />
+        </div>
+        <div className="mt-auto">
+          <PostCta post={post} onPlayVideo={onPlayVideo} compact />
+        </div>
+      </article>
+    )
+  }
+
   if (variant === "grid") {
     return (
       <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-card shadow-sm transition-shadow hover:shadow-md">

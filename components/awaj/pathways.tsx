@@ -119,7 +119,7 @@ const ACCENT: Record<
     title: "text-navy-text",
     underline: "bg-navy",
     idealText: "text-navy-text",
-    button: "bg-navy text-white hover:bg-navy/90",
+    button: "bg-navy text-white hover:bg-awaj-red",
   },
 }
 

@@ -90,7 +90,7 @@ function OrganizationCard({ o }: { o: DirectoryOrganization }) {
         ) : null}
         <Link
           href={`/contact?member=${encodeURIComponent(o.name)}`}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-awaj-red"
         >
           Request to Contact
         </Link>

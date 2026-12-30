@@ -28,7 +28,7 @@ export async function MembersPreview() {
           </div>
           <Link
             href="/members"
-            className="group inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="group inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-awaj-red"
           >
             View all members
             <ArrowRight className="h-4 w-4 text-gold transition-transform group-hover:translate-x-1" />
