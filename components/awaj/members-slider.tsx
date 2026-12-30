@@ -33,7 +33,6 @@ export function MembersSlider({ organizations }: { organizations: DirectoryOrgan
         />
         <LogoCarousel
           label="new partners"
-          showNames
           items={ordered.map((o) => ({ id: o.id, name: o.name, logoUrl: o.logoUrl, href: o.websiteUrl }))}
         />
       </div>
