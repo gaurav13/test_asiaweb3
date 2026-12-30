@@ -10,7 +10,6 @@ import {
   Lightbulb,
   Users,
   BarChart3,
-  ArrowRight,
   type LucideIcon,
 } from "lucide-react"
 
@@ -142,37 +141,48 @@ export function GrowthJourney() {
 
       {/* Your path to IPO — light band */}
       <div className="bg-ivory">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-12 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-16">
-          {/* Left intro */}
-          <div className="lg:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-awaj-red">Your Path to IPO</p>
-            <h2 className="mt-3 text-balance font-serif text-3xl font-bold leading-tight tracking-tight text-awaj-red md:text-4xl">
-              From Startup to Public Company
-            </h2>
+        <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-10 lg:py-20">
+          <div className="flex items-center gap-4">
+            <span className="h-6 w-0.5 bg-awaj-red" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-navy-text">Your Path to IPO</p>
           </div>
+          <h2 className="mt-5 text-balance font-serif text-3xl font-bold leading-tight tracking-tight text-awaj-red md:text-4xl lg:text-5xl">
+            From Startup to Public Company
+          </h2>
+          <p className="mt-4 text-pretty text-base leading-relaxed text-navy-text/70 md:text-lg">
+            A structured pathway to support your next stage of growth.
+          </p>
 
-          {/* Right: steps in an elegant card */}
-          <div className="lg:col-span-9">
-            <div className="rounded-2xl border border-gold/20 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
-              <ol className="grid grid-cols-1 gap-x-2 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-                {STEPS.map((s, i) => (
-                  <li key={s.num} className="relative flex flex-col items-center text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/30 bg-beige/40">
-                      <s.icon className="h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden="true" />
-                    </div>
-                    {i < STEPS.length - 1 && (
-                      <ArrowRight
-                        className="absolute -right-2 top-8 hidden h-5 w-5 -translate-y-1/2 text-gold/60 lg:block"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <p className="mt-4 text-sm font-semibold text-gold">{s.num}</p>
-                    <h3 className="mt-1 font-serif text-base font-bold text-navy-text">{s.title}</h3>
-                    <p className="mt-2 max-w-[180px] text-xs leading-relaxed text-navy-text/60">{s.desc}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <div className="mt-10 rounded-2xl border border-navy-text/10 bg-white px-6 py-8 shadow-sm sm:px-8 lg:mt-12 lg:px-10 lg:py-12">
+            <ol className="grid grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-6 lg:gap-x-0 lg:gap-y-0">
+              {STEPS.map((s, i) => (
+                <li key={s.num} className="flex flex-col">
+                  <div className="flex h-14 items-end lg:justify-center">
+                    <s.icon className="h-9 w-9 text-navy-text" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+
+                  <div className="mt-6 hidden items-center lg:flex" aria-hidden="true">
+                    <span className={`h-0.5 flex-1 ${i === 0 ? "bg-transparent" : "bg-navy-text/70"}`} />
+                    <span className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-navy-text bg-white" />
+                    <span
+                      className={`h-0.5 flex-1 ${i === STEPS.length - 1 ? "bg-transparent" : "bg-navy-text/70"}`}
+                    />
+                  </div>
+
+                  <div
+                    className={`mt-4 flex-1 lg:mt-8 lg:px-5 ${
+                      i > 0 ? "lg:border-l lg:border-navy-text/10" : ""
+                    }`}
+                  >
+                    <p className="text-sm font-medium tabular-nums text-navy-text/70">{s.num}</p>
+                    <h3 className="mt-2 text-balance font-sans text-lg font-bold leading-snug text-navy-text">
+                      {s.title}
+                    </h3>
+                    <p className="mt-3 text-pretty text-sm leading-relaxed text-navy-text/70">{s.desc}.</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>
