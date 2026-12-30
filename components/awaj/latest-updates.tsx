@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, CalendarDays, FileText, Images, LayoutGrid, Newspaper, PlayCircle, type LucideIcon } from "lucide-react"
 import type { FeedFilter, FeedPost } from "@/lib/feed-types"
 import { FeedPostCard } from "./feed-post-card"
+import { SpotlightGrid } from "./spotlight-grid"
 import { VideoDialog } from "./video-dialog"
 
 const FILTERS: { id: FeedFilter; label: string; icon: LucideIcon }[] = [
@@ -119,13 +120,28 @@ export function LatestUpdates({ posts }: { posts: FeedPost[] }) {
                 ))}
               </div>
             )}
-            <ul className="hidden gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="hidden gap-5 sm:grid sm:grid-cols-2 lg:hidden">
               {visible.map((post) => (
                 <li key={post.id}>
                   <FeedPostCard post={post} onPlayVideo={setVideo} />
                 </li>
               ))}
             </ul>
+            <div className="hidden lg:block [--notch-bg:var(--color-mist)]">
+              <SpotlightGrid
+                ctaLabel="Open update"
+                items={visible.slice(0, 4).map((post) => ({
+                  key: post.id,
+                  title: post.title,
+                  excerpt: post.caption,
+                  imageUrl: post.imageUrl ?? "",
+                  href: post.href,
+                  external: post.external,
+                  onActivate: post.kind === "video" && post.youtubeId ? () => setVideo(post) : undefined,
+                  meta: `AWAJ · ${post.dateLabel || post.postedLabel}`,
+                }))}
+              />
+            </div>
           </>
         ) : (
           <p className="type-body rounded-2xl bg-card p-8 text-center">Nothing published here yet.</p>

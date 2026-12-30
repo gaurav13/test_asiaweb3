@@ -17,6 +17,7 @@ import {
   CalendarCheck,
 } from "lucide-react"
 import { RichContent } from "./rich-content"
+import { DetailCta, DetailHero, InfoCard } from "./detail-hero"
 import type { EventSponsor, EventSpeaker, EventHighlight, EventAgendaItem } from "@/lib/db/schema"
 import { resolveEventPosterImage, resolveImageUrl } from "@/lib/images"
 
@@ -99,109 +100,60 @@ export function EventDetail({ event }: { event: EventData }) {
       <div className="mx-auto max-w-[1180px] px-5 py-7 lg:px-8 lg:py-10">
         <Link
           href="/events"
-          className="inline-flex items-center gap-2 text-sm font-medium text-navy-text/60 transition-colors hover:text-gold"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-navy-text transition-colors hover:text-awaj-red"
         >
           <ArrowLeft className="h-4 w-4" />
           All Events
         </Link>
 
-        {/* ── Hero ── */}
-        <section className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-12">
-          {/* Poster */}
-          <div className="lg:sticky lg:top-6 lg:self-start">
-            <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-beige ring-1 ring-gold/15">
-              <img
-                src={poster}
-                alt={event.title}
-                className="absolute inset-0 h-full w-full object-contain"
-              />
-            </div>
-          </div>
-
-          {/* Details */}
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold">
-              <span className="h-1.5 w-1.5 rounded-full bg-awaj-red" />
-              AWAJ Event
-            </span>
-
-            <h1 className="mt-4 text-balance font-serif text-3xl font-bold leading-[1.12] tracking-tight text-navy-text md:text-4xl">
-              {event.title}
-            </h1>
-            {event.subtitle ? (
-              <p className="mt-2.5 text-pretty font-serif text-lg font-semibold text-awaj-red md:text-xl">
-                {event.subtitle}
+        <DetailHero
+          poster={poster}
+          posterAlt={event.title}
+          badgeIcon={Calendar}
+          badge="AWAJ Event"
+          title={event.title}
+          subtitle={event.subtitle}
+          description={event.excerpt}
+        >
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <InfoCard icon={Calendar} label="Date">
+              <p className="text-base font-medium text-navy-text/75">{d.weekday}</p>
+              <p className="text-3xl font-bold leading-tight text-navy-text">{d.day}</p>
+              <p className="text-base text-navy-text/75">
+                {d.month} {d.year}
               </p>
-            ) : null}
-
-            <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-navy-text/70">{event.excerpt}</p>
-
-            {/* Info cards */}
-            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-gold/20 bg-white p-4">
-                <div className="flex items-center gap-2 text-gold">
-                  <Calendar className="h-4 w-4" />
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-navy-text/50">Date</span>
-                </div>
-                <p className="mt-2 text-sm font-medium text-navy-text/70">{d.weekday}</p>
-                <p className="font-serif text-2xl font-bold leading-tight text-navy-text">{d.day}</p>
-                <p className="text-sm text-navy-text/60">
-                  {d.month} {d.year}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-gold/20 bg-white p-4">
-                <div className="flex items-center gap-2 text-gold">
-                  <Clock className="h-4 w-4" />
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-navy-text/50">Time</span>
-                </div>
-                <p className="mt-2 font-serif text-lg font-bold leading-tight text-navy-text">
-                  {event.timeLabel || "TBA"}
-                </p>
-                <p className="text-sm text-navy-text/60">Japan Standard Time</p>
-              </div>
-
-              <div className="rounded-2xl border border-gold/20 bg-white p-4">
-                <div className="flex items-center gap-2 text-gold">
-                  <MapPin className="h-4 w-4" />
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-navy-text/50">Venue</span>
-                </div>
-                <p className="mt-2 text-sm font-bold leading-tight text-navy-text">{event.venue || "To be announced"}</p>
-                {event.location ? <p className="mt-0.5 text-sm leading-snug text-navy-text/60">{event.location}</p> : null}
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              {event.joinUrl ? (
-                <a
-                  href={event.joinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-awaj-red px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-colors hover:bg-awaj-red/90"
-                >
-                  <CalendarCheck className="h-5 w-5" />
-                  {primaryLabel}
-                </a>
-              ) : (
-                <div className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-beige px-6 py-3.5 text-base font-semibold text-navy-text/50">
-                  Registration coming soon
-                </div>
-              )}
-              {event.secondaryUrl ? (
-                <a
-                  href={event.secondaryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-navy/20 bg-white px-6 py-3.5 text-base font-semibold text-navy-text transition-colors hover:border-gold/40 hover:text-gold"
-                >
-                  {event.secondaryLabel?.trim() || "Learn More"}
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              ) : null}
-            </div>
+            </InfoCard>
+            <InfoCard icon={Clock} label="Time">
+              <p className="text-2xl font-bold leading-tight text-navy-text">{event.timeLabel || "TBA"}</p>
+              <p className="text-sm text-navy-text/60">Japan Standard Time</p>
+            </InfoCard>
+            <InfoCard icon={MapPin} label="Venue">
+              <p className="text-lg font-bold leading-snug text-navy-text">{event.venue || "To be announced"}</p>
+              {event.location ? <p className="text-sm leading-snug text-navy-text/60">{event.location}</p> : null}
+            </InfoCard>
           </div>
-        </section>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {event.joinUrl ? (
+              <DetailCta href={event.joinUrl} label={primaryLabel} />
+            ) : (
+              <div className="inline-flex flex-1 items-center justify-center rounded-2xl bg-mist px-6 py-4 text-base font-semibold text-navy-text/55">
+                Registration coming soon
+              </div>
+            )}
+            {event.secondaryUrl ? (
+              <a
+                href={event.secondaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-navy/20 bg-card px-6 py-4 text-base font-semibold text-navy-text transition-colors hover:border-awaj-red hover:text-awaj-red"
+              >
+                {event.secondaryLabel?.trim() || "Learn More"}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            ) : null}
+          </div>
+        </DetailHero>
 
         {/* ── Sponsors & partners (slider, top placement) ── */}
         {event.sponsors.length > 0 ? (

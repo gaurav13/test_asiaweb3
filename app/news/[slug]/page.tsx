@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, MapPin, Calendar, ExternalLink } from "lucide-react"
+import { ArrowLeft, MapPin, Calendar, ExternalLink, Newspaper } from "lucide-react"
+import { DetailHero, InfoCard } from "@/components/awaj/detail-hero"
 import { SiteHeader } from "@/components/awaj/site-header"
 import { SiteFooter } from "@/components/awaj/site-footer"
 import { RichContent } from "@/components/awaj/rich-content"
@@ -54,47 +55,37 @@ export default async function ArticlePage({ params }: Props) {
       <JsonLd data={[articleSchema, breadcrumbSchema]} />
       <SiteHeader />
 
-      <article className="mx-auto max-w-[820px] px-5 py-10 lg:py-14">
+      <div className="mx-auto max-w-[1180px] px-5 pt-7 lg:px-8 lg:pt-10">
         <Link
           href="/news"
-          className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-gold transition-colors hover:text-navy-text"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-navy-text transition-colors hover:text-awaj-red"
         >
           <ArrowLeft className="h-4 w-4" />
           All News
         </Link>
 
-        <div className="mt-6">
-          <span className="rounded-full bg-awaj-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-            {article.category}
-          </span>
-        </div>
-
-        <h1 className="mt-4 text-balance font-serif text-3xl font-bold leading-tight text-navy-text lg:text-4xl">
-          {article.title}
-        </h1>
-
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-navy-text/60">
-          <span className="flex items-center gap-1.5">
-            <Calendar className="h-4 w-4 text-gold" />
-            {formatLongDate(article.publishedAt)}
-          </span>
-          {article.location && (
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-gold" />
-              {article.location}
-            </span>
-          )}
-        </div>
-
-        {article.imageUrl && (
-          <div className="mt-8 overflow-hidden rounded-2xl">
-            <img src={article.imageUrl || "/placeholder.svg"} alt="" className="w-full object-cover" />
+        <DetailHero
+          poster={article.imageUrl || "/placeholder.svg"}
+          posterAlt={article.title}
+          posterAspect="aspect-[4/3]"
+          badgeIcon={Newspaper}
+          badge={article.category || "AWAJ News"}
+          title={article.title}
+          description={article.excerpt}
+        >
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <InfoCard icon={Calendar} label="Published">
+              <p className="text-lg font-bold leading-snug text-navy-text">{formatLongDate(article.publishedAt)}</p>
+            </InfoCard>
+            <InfoCard icon={MapPin} label="Location">
+              <p className="text-lg font-bold leading-snug text-navy-text">{article.location || "Japan"}</p>
+            </InfoCard>
           </div>
-        )}
+        </DetailHero>
+      </div>
 
-        <p className="mt-8 text-pretty text-lg font-medium leading-relaxed text-navy-text/80">{article.excerpt}</p>
-
-        {article.content ? <RichContent html={article.content} className="mt-6" /> : null}
+      <article className="mx-auto max-w-[820px] px-5 py-10 lg:py-14">
+        {article.content ? <RichContent html={article.content} /> : null}
 
         <AdSlot page="news" placement="in-content" className="mt-10" />
 

@@ -4,6 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { Globe, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { MediaCard, type MediaItem } from "./media-card"
+import { SpotlightGrid } from "./spotlight-grid"
+
+function formatDate(value: MediaItem["publishedAt"]) {
+  if (!value) return ""
+  const d = new Date(value)
+  return Number.isNaN(d.getTime())
+    ? ""
+    : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+}
 
 const FILTERS = [
   { id: "all", label: "All" },
@@ -106,7 +115,7 @@ export function MediaCoverage({
           ) : null}
 
           {variant === "slider" && filtered.length > 1 ? (
-            <div className="hidden gap-2 sm:flex">
+            <div className="hidden gap-2 sm:flex lg:hidden">
               <button
                 type="button"
                 onClick={() => scrollBy(-1)}
@@ -128,6 +137,24 @@ export function MediaCoverage({
         </div>
       </div>
 
+      {variant === "slider" && filtered.length > 0 ? (
+        <div className="hidden lg:block [--notch-bg:var(--color-ivory)]">
+          <SpotlightGrid
+            ctaLabel="Open coverage"
+            items={filtered.slice(0, 4).map((m) => ({
+              key: String(m.id),
+              title: m.title,
+              excerpt: m.excerpt ?? undefined,
+              imageUrl: m.thumbnailUrl ?? "",
+              href: m.url ?? undefined,
+              external: true,
+              meta: [m.source, formatDate(m.publishedAt)].filter(Boolean).join(" · ") || "Media coverage",
+              avatarUrl: m.logoUrl ?? undefined,
+            }))}
+          />
+        </div>
+      ) : null}
+
       {variant === "slider" ? (
         <div
           ref={trackRef}
@@ -137,7 +164,7 @@ export function MediaCoverage({
           onMouseLeave={() => {
             pausedRef.current = false
           }}
-          className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-2 lg:mx-0 lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-2 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {filtered.map((m) => (
             <div
