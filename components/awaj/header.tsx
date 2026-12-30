@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Globe, Menu, X, ChevronDown } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react"
 import { Logo } from "./logo"
 
 type NavChild = { label: string; href: string }
@@ -10,7 +11,14 @@ type NavItem = { label: string; href?: string; children?: NavChild[] }
 
 const NAV: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Programs", href: "/programs" },
+  {
+    label: "About AWAJ",
+    children: [
+      { label: "Our Leadership", href: "/team" },
+      { label: "Membership", href: "/membership" },
+      { label: "Contact Us", href: "/contact" },
+    ],
+  },
   {
     label: "Ecosystem",
     children: [
@@ -20,19 +28,44 @@ const NAV: NavItem[] = [
       { label: "Apply for Membership", href: "/membership/apply" },
     ],
   },
+  { label: "Programs", href: "/programs" },
   { label: "Events", href: "/events" },
+  { label: "News & Insights", href: "/news" },
   {
-    label: "News & Media",
+    label: "Media",
     children: [
-      { label: "News", href: "/news" },
       { label: "Media Coverage", href: "/media" },
       { label: "Image Gallery", href: "/gallery" },
-      { label: "Contact Us", href: "/contact" },
     ],
   },
+  { label: "Contact", href: "/contact" },
 ]
 
+function isActive(pathname: string, item: NavItem) {
+  if (item.href) return item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
+  return item.children?.some((c) => pathname.startsWith(c.href)) ?? false
+}
+
+/** EN is the only published locale; JP is shown as upcoming rather than as a dead control. */
+function LanguageToggle() {
+  return (
+    <div role="group" aria-label="Language" className="flex items-center rounded-full border border-navy/15 bg-mist p-0.5">
+      <span
+        aria-disabled="true"
+        title="Japanese version coming soon"
+        className="type-caption cursor-not-allowed rounded-full px-2.5 py-1 font-semibold"
+      >
+        JP<span className="sr-only"> (coming soon)</span>
+      </span>
+      <span aria-current="true" className="type-caption rounded-full bg-navy px-2.5 py-1 font-semibold text-primary-foreground">
+        EN
+      </span>
+    </div>
+  )
+}
+
 export function Header({ logoUrl }: { logoUrl?: string }) {
+  const pathname = usePathname() ?? "/"
   const [open, setOpen] = useState(false)
   const [openSection, setOpenSection] = useState<string | null>(null)
 
@@ -41,37 +74,37 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
     setOpenSection(null)
   }
 
+  const linkBase = "type-nav relative inline-flex items-center gap-1 py-2 transition-colors hover:text-navy"
+  const activeUnderline =
+    "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-navy after:content-['']"
+
   return (
     <header
       style={{ top: "var(--sticky-ad-height, 0px)" }}
-      className="sticky z-50 w-full border-b border-gold/20 bg-ivory/90 backdrop-blur-md"
+      className="sticky z-50 w-full border-b border-navy/10 bg-card/95 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between px-5 lg:px-10">
-        <Link href="/" aria-label="Home">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-10">
+        <Link href="/" aria-label="AWAJ home" className="shrink-0">
           <Logo imageUrl={logoUrl} />
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-7 lg:flex">
-          {NAV.map((item) =>
-            item.children ? (
+        <nav aria-label="Main" className="hidden items-center gap-6 xl:flex">
+          {NAV.map((item) => {
+            const active = isActive(pathname, item)
+            const tone = active ? `font-semibold text-ink ${activeUnderline}` : "text-body"
+            return item.children ? (
               <div key={item.label} className="group relative">
-                <button
-                  type="button"
-                  className="flex items-center gap-1 text-sm font-medium text-navy-text/80 transition-colors hover:text-gold group-focus-within:text-gold"
-                  aria-haspopup="true"
-                >
+                <button type="button" aria-haspopup="true" className={`${linkBase} ${tone}`}>
                   {item.label}
-                  <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                  <ChevronDown aria-hidden className="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </button>
-                {/* Dropdown */}
-                <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="overflow-hidden rounded-2xl border border-gold/20 bg-ivory p-2 shadow-xl shadow-navy/5">
+                <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="flex flex-col rounded-2xl border border-navy/10 bg-card p-2 shadow-xl shadow-navy/10">
                     {item.children.map((child) => (
                       <Link
                         key={child.label}
                         href={child.href}
-                        className="block rounded-xl px-4 py-2.5 text-sm font-medium text-navy-text/80 transition-colors hover:bg-beige hover:text-gold"
+                        className="type-nav rounded-xl px-4 py-2.5 text-body transition-colors hover:bg-mist hover:text-navy"
                       >
                         {child.label}
                       </Link>
@@ -80,47 +113,39 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
                 </div>
               </div>
             ) : (
-              <Link
-                key={item.label}
-                href={item.href!}
-                className="text-sm font-medium text-navy-text/80 transition-colors hover:text-gold"
-              >
+              <Link key={item.label} href={item.href!} aria-current={active ? "page" : undefined} className={`${linkBase} ${tone}`}>
                 {item.label}
               </Link>
-            ),
-          )}
+            )
+          })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
+          <LanguageToggle />
           <Link
             href="/membership"
-            className="flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="type-button group inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Become A Member
+            Join AWAJ
+            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
-          <button
-            type="button"
-            aria-label="Language"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 text-navy-text transition-colors hover:bg-beige"
-          >
-            <Globe className="h-4 w-4" />
-          </button>
         </div>
 
         <button
           type="button"
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 text-navy-text lg:hidden"
+          className="flex size-11 items-center justify-center rounded-full border border-navy/15 text-ink xl:hidden"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
-      {/* Mobile nav */}
       {open && (
-        <div className="border-t border-gold/20 bg-ivory px-5 py-4 lg:hidden">
-          <nav className="flex flex-col gap-1">
+        <div id="mobile-nav" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-navy/10 bg-card px-5 py-4 xl:hidden">
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV.map((item) =>
               item.children ? (
                 <div key={item.label} className="flex flex-col">
@@ -128,21 +153,19 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
                     type="button"
                     onClick={() => setOpenSection((s) => (s === item.label ? null : item.label))}
                     aria-expanded={openSection === item.label}
-                    className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-navy-text/80 hover:bg-beige"
+                    className="type-nav flex min-h-11 items-center justify-between rounded-lg px-3 text-ink hover:bg-mist"
                   >
                     {item.label}
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${openSection === item.label ? "rotate-180" : ""}`}
-                    />
+                    <ChevronDown aria-hidden className={`size-4 transition-transform ${openSection === item.label ? "rotate-180" : ""}`} />
                   </button>
                   {openSection === item.label && (
-                    <div className="ml-3 flex flex-col border-l border-gold/20 pl-2">
+                    <div className="ml-3 flex flex-col border-l border-navy/10 pl-2">
                       {item.children.map((child) => (
                         <Link
                           key={child.label}
                           href={child.href}
                           onClick={closeMobile}
-                          className="rounded-lg px-3 py-2.5 text-sm font-medium text-navy-text/70 hover:bg-beige hover:text-gold"
+                          className="type-nav flex min-h-11 items-center rounded-lg px-3 text-body hover:bg-mist"
                         >
                           {child.label}
                         </Link>
@@ -155,19 +178,24 @@ export function Header({ logoUrl }: { logoUrl?: string }) {
                   key={item.label}
                   href={item.href!}
                   onClick={closeMobile}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-navy-text/80 hover:bg-beige"
+                  aria-current={isActive(pathname, item) ? "page" : undefined}
+                  className="type-nav flex min-h-11 items-center rounded-lg px-3 text-ink hover:bg-mist aria-[current=page]:font-semibold aria-[current=page]:text-navy"
                 >
                   {item.label}
                 </Link>
               ),
             )}
-            <Link
-              href="/membership"
-              onClick={closeMobile}
-              className="mt-2 flex items-center justify-center rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-            >
-              Become A Member
-            </Link>
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-navy/10 pt-4">
+              <LanguageToggle />
+              <Link
+                href="/membership"
+                onClick={closeMobile}
+                className="type-button inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-primary-foreground"
+              >
+                Join AWAJ
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
           </nav>
         </div>
       )}

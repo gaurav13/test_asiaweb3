@@ -1,58 +1,44 @@
+import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { BannerSlider, type Banner } from "./banner-slider"
+import type { FeedPost } from "@/lib/feed-types"
+import { PostCarousel } from "./post-carousel"
 
-export function Hero({
-  bannerUrl = "/images/hero-tokyo.png",
-  banners = [],
-}: {
-  bannerUrl?: string
-  banners?: Banner[]
-}) {
+export function Hero({ posts }: { posts: FeedPost[] }) {
   return (
-    <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 pt-10 pb-24 lg:grid-cols-2 lg:px-10 lg:pt-14 lg:pb-32">
-        {/* Left */}
-        <div className="relative z-10 max-w-xl">
-          <h1 className="text-balance font-serif text-4xl font-bold leading-[1.12] tracking-tight text-navy-text md:text-5xl lg:text-[3.4rem]">
-            Connecting Asia&apos;s <span className="text-gold">AI &amp; Web3  </span>Ecosystem to Japan—and Taking
-            Japan&apos;s Innovations to Asia.
-          </h1>
-          <p className="mt-6 max-w-md text-pretty leading-relaxed text-navy-text/70">
-            Asia Web3 &amp; AI Alliance Japan (AWAJ) is a General Incorporated Association bridging Asian and Japanese
-            markets, creating real opportunities for growth, innovation, and global success.
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-gradient-to-b from-card via-mist to-card">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-12 lg:grid-cols-[35fr_65fr] lg:gap-8 lg:px-10 lg:py-16">
+        <div className="flex max-w-xl flex-col gap-6">
+          <p className="type-caption flex items-center gap-3 font-semibold uppercase tracking-[0.3em] text-navy-soft">
+            Japan <span aria-hidden>·</span> Asia <span aria-hidden>·</span> Global
+            <span aria-hidden className="h-px w-12 bg-navy/30" />
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+          <h1 id="hero-title" className="type-h1 text-balance">
+            Connecting Japan with <span className="text-navy-soft">Global Innovation</span>
+          </h1>
+          <p className="type-body type-measure text-pretty">
+            Asia Web3 &amp; AI Alliance Japan (AWAJ) is a General Incorporated Association bridging FinTech, Web3, AI
+            and startup ecosystems across Asia and the world, with Japan as the hub.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/membership"
+              className="type-button group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy px-7 text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Create Program With Us
-              <ArrowRight className="h-4 w-4 text-gold transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href="#"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border border-navy/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-navy-text transition-colors hover:border-gold hover:text-gold"
+              Join AWAJ
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/programs"
+              className="type-button group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-navy/30 bg-card px-7 text-ink transition-colors hover:border-navy"
             >
-              Explore AWAJ
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
+              Explore Our Programs
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
         </div>
 
-        {/* Right visual */}
-        <div className="relative">
-          {banners.length > 0 ? (
-            <BannerSlider banners={banners} />
-          ) : (
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem]">
-              <img
-                src={bannerUrl || "/images/hero-tokyo.png"}
-                alt="Tokyo Tower at golden hour with Mount Fuji in the background"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-ivory/40" />
-            </div>
-          )}
+        <div className="min-w-0">
+          <PostCarousel posts={posts} />
         </div>
       </div>
     </section>
