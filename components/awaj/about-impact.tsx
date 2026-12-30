@@ -15,7 +15,7 @@ export function AboutImpact() {
             className="absolute inset-y-0 right-0 h-full w-[42%] object-cover [clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]"
           />
           <div className="relative z-10 flex max-w-[66%] flex-col items-start gap-3 p-5">
-            <h2 className="type-h3 border-l-4 border-gold pl-3">About AWAJ</h2>
+            <h2 className="type-h3 border-l-4 border-gold pl-3 text-awaj-red">About AWAJ</h2>
             <p className="type-caption text-pretty text-body">
               A global alliance based in Japan, bridging FinTech, Web3, AI and startup ecosystems across Asia and the world.
             </p>
@@ -33,7 +33,7 @@ export function AboutImpact() {
       <div className="mx-auto hidden max-w-[1440px] px-10 py-12 lg:block">
         <div className="flex items-center rounded-2xl border border-navy/10 bg-card px-10 py-9 shadow-[0_8px_30px_-12px_rgba(5,27,51,0.18)] xl:px-12">
           <div className="flex w-[30%] shrink-0 flex-col items-start gap-3 border-r border-navy/15 pr-10">
-            <h2 className="font-sans text-4xl font-extrabold leading-tight tracking-tight text-navy xl:text-[2.75rem]">
+            <h2 className="font-sans text-4xl font-extrabold leading-tight tracking-tight text-awaj-red xl:text-[2.75rem]">
               About AWAJ
             </h2>
             <p className="text-pretty text-lg leading-relaxed text-ink">

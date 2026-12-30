@@ -85,7 +85,7 @@ export default async function ContactPage({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr]">
           {/* Form */}
           <div>
-            <h2 className="mb-5 font-serif text-2xl font-bold text-navy-text">Send us a message</h2>
+            <h2 className="mb-5 font-serif text-2xl font-bold text-awaj-red">Send us a message</h2>
             <ContactForm member={member} />
           </div>
 
@@ -132,7 +132,7 @@ export default async function ContactPage({
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-beige text-gold">
               <Building2 className="h-5 w-5" />
             </span>
-            <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">
+            <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">
               Specified Commercial Transactions Act
             </h2>
           </div>

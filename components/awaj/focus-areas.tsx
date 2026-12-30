@@ -33,7 +33,7 @@ export function FocusAreas() {
   return (
     <section aria-labelledby="focus-title" className="bg-card lg:hidden">
       <div className="flex flex-col gap-4 px-5 pb-10 pt-2">
-        <h2 id="focus-title" className="type-h3 border-l-4 border-navy pl-3">
+        <h2 id="focus-title" className="type-h3 border-l-4 border-navy pl-3 text-awaj-red">
           Our Focus Areas
         </h2>
         <ul className="grid grid-cols-2 gap-3">

@@ -87,7 +87,7 @@ export function MembersSlider({ organizations }: { organizations: DirectoryOrgan
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-[0.22em] text-gold">New Members</h2>
-            <p className="mt-1 font-serif text-2xl font-bold text-navy-text">Welcoming Our Newest Companies</p>
+            <p className="mt-1 font-serif text-2xl font-bold text-awaj-red">Welcoming Our Newest Companies</p>
           </div>
           <Link
             href="/members"

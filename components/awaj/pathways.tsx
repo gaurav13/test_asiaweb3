@@ -141,7 +141,7 @@ export function Pathways() {
           <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
           <span className="h-px w-10 bg-gold/50" />
         </div>
-        <h2 className="mt-4 text-balance font-serif text-4xl font-bold text-navy-text md:text-5xl">
+        <h2 className="mt-4 text-balance font-serif text-4xl font-bold text-awaj-red md:text-5xl">
           Three Pathways. One Ecosystem.
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-relaxed text-navy-text/70 md:text-lg">

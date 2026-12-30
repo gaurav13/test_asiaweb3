@@ -80,7 +80,7 @@ export default async function EventPage({ params }: Props) {
       {related.length > 0 && (
         <section className="border-t border-gold/20 bg-white">
           <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-10">
-            <h2 className="mb-6 font-serif text-xl font-bold uppercase tracking-wide text-navy-text">More Events</h2>
+            <h2 className="mb-6 font-serif text-xl font-bold uppercase tracking-wide text-awaj-red">More Events</h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((e) => {
                 const d = dateParts(e.eventDate)

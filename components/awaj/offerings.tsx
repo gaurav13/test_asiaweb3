@@ -104,7 +104,7 @@ export function Offerings() {
           <span className="h-px w-12 bg-gold/40" />
         </div>
 
-        <h2 className="mt-5 text-balance font-serif text-3xl font-bold leading-tight tracking-tight text-navy-text md:text-5xl">
+        <h2 className="mt-5 text-balance font-serif text-3xl font-bold leading-tight tracking-tight text-awaj-red md:text-5xl">
           Everything Startups Need to{" "}
           <span className="text-gold">{"Build, Grow & "}</span>
           Go Global

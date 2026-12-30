@@ -32,7 +32,7 @@ function Notch({ size, label, item }: NotchProps) {
   const box = big ? "size-44" : "size-20"
   const button = big
     ? "size-36 rounded-[28px] bg-awaj-red text-primary-foreground ring-8 ring-awaj-red/15 group-hover:bg-navy group-hover:ring-navy/15"
-    : "size-16 rounded-2xl bg-navy text-primary-foreground group-hover:bg-awaj-red"
+    : "size-16 rounded-2xl bg-awaj-red text-primary-foreground group-hover:bg-navy"
   const corner = {
     width: radius,
     height: radius,
@@ -86,27 +86,14 @@ function ItemAction({
   return <span className={className}>{children}</span>
 }
 
-function Avatar({ url, light }: { url?: string; light?: boolean }) {
-  return (
-    <span
-      className={cn(
-        "relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-2",
-        light ? "bg-card ring-card/30" : "bg-card ring-border",
-      )}
-    >
-      <Image src={url || "/icon-192.png"} alt="" fill sizes="36px" className="object-contain p-1" />
-    </span>
-  )
-}
-
 export function SpotlightGrid({ items, ctaLabel }: { items: SpotlightItem[]; ctaLabel: string }) {
   const [featured, ...rest] = items
   if (!featured) return null
   const side = rest.slice(0, 3)
 
   return (
-    <div className="grid grid-cols-[1.12fr_1fr] gap-6">
-      <article className="group relative min-h-[560px] overflow-hidden rounded-[36px] bg-navy">
+    <div className="grid grid-cols-[0.9fr_1fr] items-start gap-8">
+      <article className="group relative h-[468px] overflow-hidden rounded-[32px] bg-navy">
         <Image
           src={featured.imageUrl || "/placeholder.svg"}
           alt={featured.imageAlt ?? featured.title}
@@ -118,27 +105,23 @@ export function SpotlightGrid({ items, ctaLabel }: { items: SpotlightItem[]; cta
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/5"
         />
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-10 pr-56">
-          <h3 className="line-clamp-3 text-balance font-sans text-3xl font-bold leading-[1.12] tracking-tight text-primary-foreground xl:text-4xl">
+        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-8 pr-52">
+          <h3 className="line-clamp-3 text-balance font-sans text-2xl font-bold leading-[1.15] tracking-tight text-primary-foreground xl:text-3xl">
             {featured.title}
           </h3>
           {featured.excerpt && (
-            <p className="line-clamp-2 text-pretty text-base leading-relaxed text-primary-foreground/85">
+            <p className="line-clamp-2 text-pretty text-sm leading-relaxed text-primary-foreground/85">
               {featured.excerpt}
             </p>
           )}
-          <div className="mt-2 flex items-center gap-3">
-            <Avatar url={featured.avatarUrl} light />
-            <span className="text-base font-medium text-primary-foreground">{featured.meta}</span>
-          </div>
         </div>
         <Notch size="lg" item={featured} label={`${ctaLabel}: ${featured.title}`} />
       </article>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-5">
         {side.map((item) => (
-          <article key={item.key} className="group grid grid-cols-[minmax(0,46%)_1fr] items-center gap-6">
-            <div className="relative isolate h-[200px] overflow-hidden rounded-[26px] bg-navy">
+          <article key={item.key} className="group grid grid-cols-[minmax(0,44%)_1fr] items-center gap-6">
+            <div className="relative isolate h-[142px] overflow-hidden rounded-[22px] bg-navy">
               <Image
                 src={item.imageUrl || "/placeholder.svg"}
                 alt={item.imageAlt ?? item.title}
@@ -149,7 +132,7 @@ export function SpotlightGrid({ items, ctaLabel }: { items: SpotlightItem[]; cta
               <Notch size="sm" item={item} label={`${ctaLabel}: ${item.title}`} />
             </div>
             <div className="flex min-w-0 flex-col justify-center gap-2 py-1">
-              <h3 className="line-clamp-2 text-balance font-sans text-xl font-bold leading-snug tracking-tight text-navy">
+              <h3 className="line-clamp-2 text-balance font-sans text-lg font-bold leading-snug tracking-tight text-navy">
                 <ItemAction item={item} label={item.title} className="transition-colors hover:text-awaj-red">
                   {item.title}
                 </ItemAction>
@@ -157,10 +140,6 @@ export function SpotlightGrid({ items, ctaLabel }: { items: SpotlightItem[]; cta
               {item.excerpt && (
                 <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{item.excerpt}</p>
               )}
-              <div className="mt-2 flex items-center gap-2.5">
-                <Avatar url={item.avatarUrl} />
-                <span className="truncate text-sm font-medium text-navy">{item.meta}</span>
-              </div>
             </div>
           </article>
         ))}

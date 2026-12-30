@@ -146,7 +146,7 @@ export function GrowthJourney() {
           {/* Left intro */}
           <div className="lg:col-span-3">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-awaj-red">Your Path to IPO</p>
-            <h2 className="mt-3 text-balance font-serif text-3xl font-bold leading-tight tracking-tight text-navy-text md:text-4xl">
+            <h2 className="mt-3 text-balance font-serif text-3xl font-bold leading-tight tracking-tight text-awaj-red md:text-4xl">
               From Startup to Public Company
             </h2>
           </div>

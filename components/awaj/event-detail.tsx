@@ -73,7 +73,7 @@ function SectionHeading({
         <Icon className="h-4 w-4" />
         <span className="text-xs font-semibold uppercase tracking-[0.22em]">{eyebrow}</span>
       </span>
-      <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-navy-text">{title}</h2>
+      <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-awaj-red">{title}</h2>
     </div>
   )
 }
@@ -285,7 +285,7 @@ export function EventDetail({ event }: { event: EventData }) {
           <div className="rounded-3xl border border-gold/20 bg-white p-7 lg:p-8">
             <div className="flex items-center gap-2">
               <Calendar className="h-5 w-5 text-gold" />
-              <h2 className="font-serif text-2xl font-bold tracking-tight text-navy-text">About the Event</h2>
+              <h2 className="font-serif text-2xl font-bold tracking-tight text-awaj-red">About the Event</h2>
             </div>
             <RichContent html={event.content} className="mt-5 text-[15px] leading-relaxed" />
 
@@ -315,7 +315,7 @@ export function EventDetail({ event }: { event: EventData }) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-gold" />
-                  <h2 className="font-serif text-2xl font-bold tracking-tight text-navy-text">Agenda</h2>
+                  <h2 className="font-serif text-2xl font-bold tracking-tight text-awaj-red">Agenda</h2>
                 </div>
                 <span className="text-sm text-navy-text/55">
                   {d.weekday}, {d.day} {d.month} {d.year}

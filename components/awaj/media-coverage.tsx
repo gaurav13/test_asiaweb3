@@ -86,7 +86,7 @@ export function MediaCoverage({
       {/* Header row: title + subtitle on the left, filter pills on the right */}
       <div className="mb-9 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-xl">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-navy-text md:text-4xl">{title}</h2>
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-awaj-red md:text-4xl">{title}</h2>
           {subtitle ? <p className="mt-3 text-pretty leading-relaxed text-navy-text/60">{subtitle}</p> : null}
         </div>
 

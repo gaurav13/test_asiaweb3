@@ -110,7 +110,7 @@ export default async function ArticlePage({ params }: Props) {
 
         {linkedOrgs.length > 0 ? (
           <div className="mt-10 rounded-2xl border border-gold/20 bg-white p-6">
-            <h2 className="font-serif text-lg font-bold uppercase tracking-wide text-navy-text">Featured Companies</h2>
+            <h2 className="font-serif text-lg font-bold uppercase tracking-wide text-awaj-red">Featured Companies</h2>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {linkedOrgs.map((org) => {
                 const Inner = (
@@ -150,7 +150,7 @@ export default async function ArticlePage({ params }: Props) {
       {related.length > 0 && (
         <section className="border-t border-gold/20 bg-white">
           <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-10">
-            <h2 className="mb-6 font-serif text-xl font-bold uppercase tracking-wide text-navy-text">More News</h2>
+            <h2 className="mb-6 font-serif text-xl font-bold uppercase tracking-wide text-awaj-red">More News</h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((n) => {
                 const d = dateParts(n.publishedAt)

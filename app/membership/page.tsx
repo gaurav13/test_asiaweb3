@@ -62,7 +62,7 @@ export default async function MembershipPage() {
       {plans.length === 0 ? (
         <div className="mx-auto max-w-[1280px] px-5 py-16 lg:px-10">
           <div className="rounded-2xl border border-gold/20 bg-white p-12 text-center">
-            <h2 className="font-serif text-xl font-bold text-navy-text">Membership plans coming soon</h2>
+            <h2 className="font-serif text-xl font-bold text-awaj-red">Membership plans coming soon</h2>
             <p className="mt-2 text-sm text-navy-text/60">Check back shortly to explore AWAJ membership options.</p>
           </div>
         </div>

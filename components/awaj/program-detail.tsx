@@ -78,7 +78,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
       {program.partners.length > 0 ? (
         <section className="mx-auto max-w-[1280px] px-5 pb-16 lg:px-10">
           <div className="mb-8 text-center">
-            <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">Program Partners</h2>
+            <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">Program Partners</h2>
             <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
           </div>
           <div className="rounded-3xl border border-gold/25 bg-white px-6 py-12 shadow-sm md:px-10">
@@ -122,7 +122,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
         <section className="border-y border-gold/20 bg-beige/40 py-14 lg:py-16">
           <div className="mx-auto max-w-[1100px] px-5 lg:px-10">
             <div className="mb-8 text-center">
-              <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">Startups in the Program</h2>
+              <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">Startups in the Program</h2>
               <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -169,7 +169,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
         <section className="py-14 lg:py-16">
           <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
             <div className="mb-8 text-center">
-              <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">Gallery</h2>
+              <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">Gallery</h2>
               <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
             </div>
           </div>
@@ -200,7 +200,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
         <section className="border-t border-gold/20 bg-beige/40 py-14 lg:py-16">
           <div className="mx-auto max-w-[1100px] px-5 lg:px-10">
             <div className="mb-8 text-center">
-              <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">In the Media</h2>
+              <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">In the Media</h2>
               <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
             </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

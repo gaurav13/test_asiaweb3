@@ -45,7 +45,7 @@ export function LatestUpdates({ posts }: { posts: FeedPost[] }) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8 lg:rounded-3xl lg:bg-card lg:px-10 lg:py-7 lg:shadow-[0_8px_30px_-12px_rgba(6,27,51,0.18)]">
           <div className="flex items-start justify-between gap-3 lg:shrink-0 lg:border-r lg:border-navy/15 lg:pr-8">
             <div className="flex flex-col gap-1 border-l-4 border-navy pl-3 lg:gap-2 lg:border-l-0 lg:pl-0">
-              <h2 id="latest-title" className="type-h3 lg:type-h2">
+              <h2 id="latest-title" className="type-h3 text-awaj-red lg:type-h2 lg:text-awaj-red">
                 Latest from AWAJ
               </h2>
               <p className="type-caption lg:type-body lg:max-w-xs">Updates, events, insights and stories from our ecosystem.</p>

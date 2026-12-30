@@ -124,7 +124,7 @@ export default async function EventsPage() {
 
             {past.length > 0 && (
               <>
-                <h2 className="mt-16 mb-6 font-serif text-2xl font-bold text-navy-text">Past Events</h2>
+                <h2 className="mt-16 mb-6 font-serif text-2xl font-bold text-awaj-red">Past Events</h2>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {past.map((e) => (
                     <EventCard key={e.id} event={e} muted />

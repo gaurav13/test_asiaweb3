@@ -44,7 +44,7 @@ export async function InstitutionsStrip({
   return (
     <section aria-label={title}>
       <div className="mb-5 flex items-center justify-between gap-4">
-        <h2 className="font-sans text-sm font-bold uppercase tracking-[0.18em] text-navy-text md:text-base">{title}</h2>
+        <h2 className="font-sans text-sm font-bold uppercase tracking-[0.18em] text-awaj-red md:text-base">{title}</h2>
         <Link
           href="/members"
           className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-gold transition-colors hover:text-navy-text"
