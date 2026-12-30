@@ -96,7 +96,7 @@ export function GalleryPreview({ albums }: { albums: GalleryPreviewAlbum[] }) {
     <div>
       {/* Header row */}
       <div className="mb-5 flex items-center justify-between gap-4">
-        <h2 className="font-sans text-sm font-bold uppercase tracking-[0.18em] text-navy-text md:text-base">Gallery</h2>
+        <h2 className="font-sans text-sm font-bold uppercase tracking-[0.18em] text-awaj-red md:text-base">Gallery</h2>
         <Link
           href="/gallery"
           className="group inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition-colors hover:text-navy"

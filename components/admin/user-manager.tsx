@@ -371,7 +371,7 @@ function DrawerActions({
       <Button
         type="submit"
         disabled={isPending}
-        className="flex-1 rounded-full bg-navy text-white hover:bg-navy/90"
+        className="flex-1 rounded-full bg-navy text-white hover:bg-awaj-red"
       >
         {isPending ? "Saving..." : submitLabel}
       </Button>

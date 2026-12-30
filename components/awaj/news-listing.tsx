@@ -165,7 +165,7 @@ export function NewsListing({ articles }: { articles: Article[] }) {
           <button
             type="button"
             onClick={() => setVisible((v) => v + PAGE_SIZE)}
-            className="rounded-full bg-navy px-8 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+            className="rounded-full bg-navy px-8 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-awaj-red"
           >
             Load more
           </button>

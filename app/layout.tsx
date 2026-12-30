@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Playfair_Display } from 'next/font/google'
+import { Inter, Noto_Sans_JP, Geist_Mono } from 'next/font/google'
 import { getSiteSettings } from '@/app/actions/settings'
 import { getOrganizationSchema, getWebSiteSchema, resolveBaseUrl, resolveSocialImage } from '@/lib/seo'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -10,13 +10,17 @@ import './globals.css'
 // Database-backed pages must not prerender at build time when env vars are unavailable.
 export const dynamic = 'force-dynamic'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
+const inter = Inter({ variable: '--font-inter', subsets: ['latin'], display: 'swap' })
+// Japanese glyph subsets are split by unicode-range at runtime, so only latin is preloaded.
+const notoSansJp = Noto_Sans_JP({
+  variable: '--font-noto-jp',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  preload: false,
+})
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-const playfair = Playfair_Display({
-  variable: '--font-playfair',
   subsets: ['latin'],
 })
 
@@ -107,7 +111,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} bg-background`}
+      className={`${inter.variable} ${notoSansJp.variable} ${geistMono.variable} bg-background`}
     >
       <body className="font-sans antialiased">
         <JsonLd data={[organizationSchema, webSiteSchema]} />

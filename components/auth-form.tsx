@@ -105,7 +105,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-navy text-white hover:bg-navy/90"
+            className="w-full rounded-full bg-navy text-white hover:bg-awaj-red"
           >
             {loading ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
           </Button>

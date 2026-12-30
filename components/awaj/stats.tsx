@@ -1,14 +1,14 @@
 import { Building2, GraduationCap, Users, UserRound, Award, Rocket } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
-type Stat = {
+export type Stat = {
   icon: LucideIcon
   value: string
   label: string
   sub: string
 }
 
-const STATS: Stat[] = [
+export const STATS: Stat[] = [
   { icon: Building2, value: "7+", label: "Government Partnerships", sub: "with formal MOUs" },
   { icon: GraduationCap, value: "25+", label: "University Partners", sub: "across Japan, USA and UAE" },
   { icon: Users, value: "80", label: "Corporate Members", sub: "(80 社)" },

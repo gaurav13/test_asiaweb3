@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { ArrowLeft, Globe2, ArrowUpRight } from "lucide-react"
+import { ArrowLeft, Globe2, ArrowUpRight, Rocket, Handshake, Users } from "lucide-react"
+import { DetailHero, InfoCard } from "./detail-hero"
 import { RichContent } from "./rich-content"
 import { MediaCard, type MediaItem } from "./media-card"
 import type { ProgramPartner, ProgramStartup, GalleryItem } from "@/lib/db/schema"
@@ -24,44 +25,47 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
   return (
     <article>
       {/* Hero — heading left, banner right (like the main header) */}
-      <section className="relative overflow-hidden border-b border-gold/15">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-8 px-5 pt-8 pb-10 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:pt-12 lg:pb-14">
-          {/* Left */}
-          <div className="relative z-10 flex flex-col justify-center lg:py-4">
-            <Link
-              href="/programs"
-              className="inline-flex w-fit items-center gap-2 text-sm font-medium text-navy-text/60 transition-colors hover:text-gold"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              All Programs
-            </Link>
-            {program.regions ? (
-              <span className="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                <Globe2 className="h-4 w-4" />
-                {program.regions}
-              </span>
-            ) : null}
-            <h1 className="mt-3 text-balance font-serif text-4xl font-bold leading-[1.12] tracking-tight text-navy-text md:text-5xl">
-              {program.title}
-            </h1>
-            <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-navy-text/70">{program.excerpt}</p>
-          </div>
+      <div className="mx-auto max-w-[1180px] px-5 pt-7 lg:px-8 lg:pt-10">
+        <Link
+          href="/programs"
+          className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-navy-text transition-colors hover:text-awaj-red"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          All Programs
+        </Link>
 
-          {/* Right visual — shows the full banner without cropping */}
-          <div className="relative">
-            <div className="relative w-full overflow-hidden rounded-[1.75rem] bg-beige">
-              {banner ? (
-                <img src={banner || "/placeholder.svg"} alt={program.title} className="block h-auto w-full" />
-              ) : (
-                <div className="flex aspect-[4/3] w-full items-center justify-center bg-beige">
-                  <Globe2 className="h-16 w-16 text-gold/30" />
-                </div>
-              )}
-            </div>
+        <DetailHero
+          poster={banner || "/placeholder.svg"}
+          posterAlt={program.title}
+          posterAspect="aspect-[4/3]"
+          badgeIcon={Rocket}
+          badge="AWAJ Program"
+          title={program.title}
+          subtitle={program.regions}
+          description={program.excerpt}
+        >
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <InfoCard icon={Globe2} label="Regions">
+              <p className="text-lg font-bold leading-snug text-navy-text">{program.regions || "Asia"}</p>
+            </InfoCard>
+            <InfoCard icon={Handshake} label="Partners">
+              <p className="text-3xl font-bold leading-tight text-navy-text">{program.partners.length}</p>
+            </InfoCard>
+            <InfoCard icon={Users} label="Startups">
+              <p className="text-3xl font-bold leading-tight text-navy-text">{program.startups.length}</p>
+            </InfoCard>
           </div>
-        </div>
-        <div className="pointer-events-none absolute right-0 top-0 -z-0 h-[500px] w-[500px] rounded-full bg-beige/50 blur-3xl" />
-      </section>
+          <div className="flex">
+            <a
+              href="/contact"
+              className="inline-flex flex-1 items-center justify-center gap-3 rounded-2xl bg-navy px-6 py-4 text-base font-semibold text-primary-foreground shadow-[0_12px_30px_-12px_rgba(5,27,51,0.6)] transition-colors hover:bg-awaj-red md:text-lg"
+            >
+              Apply to this Program
+              <ArrowUpRight className="size-5" aria-hidden="true" />
+            </a>
+          </div>
+        </DetailHero>
+      </div>
 
       {/* Description */}
       <section className="mx-auto max-w-[820px] px-5 py-12 lg:px-10 lg:py-16">
@@ -74,7 +78,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
       {program.partners.length > 0 ? (
         <section className="mx-auto max-w-[1280px] px-5 pb-16 lg:px-10">
           <div className="mb-8 text-center">
-            <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">Program Partners</h2>
+            <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">Program Partners</h2>
             <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
           </div>
           <div className="rounded-3xl border border-gold/25 bg-white px-6 py-12 shadow-sm md:px-10">
@@ -118,7 +122,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
         <section className="border-y border-gold/20 bg-beige/40 py-14 lg:py-16">
           <div className="mx-auto max-w-[1100px] px-5 lg:px-10">
             <div className="mb-8 text-center">
-              <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">Startups in the Program</h2>
+              <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">Startups in the Program</h2>
               <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -165,7 +169,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
         <section className="py-14 lg:py-16">
           <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
             <div className="mb-8 text-center">
-              <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">Gallery</h2>
+              <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">Gallery</h2>
               <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
             </div>
           </div>
@@ -196,7 +200,7 @@ export function ProgramDetail({ program, media }: { program: Program; media: Med
         <section className="border-t border-gold/20 bg-beige/40 py-14 lg:py-16">
           <div className="mx-auto max-w-[1100px] px-5 lg:px-10">
             <div className="mb-8 text-center">
-              <h2 className="font-serif text-2xl font-bold text-navy-text md:text-3xl">In the Media</h2>
+              <h2 className="font-serif text-2xl font-bold text-awaj-red md:text-3xl">In the Media</h2>
               <div className="mx-auto mt-3 h-px w-16 bg-gold/60" />
             </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

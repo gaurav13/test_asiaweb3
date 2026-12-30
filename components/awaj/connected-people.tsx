@@ -23,7 +23,7 @@ export function ConnectedPeople({
     <section className="border-t border-gold/20 bg-ivory">
       <div className="mx-auto max-w-[1280px] px-5 py-12 lg:px-10">
         <div className="mb-8">
-          <h2 className="font-serif text-2xl font-bold tracking-tight text-navy-text md:text-3xl">{title}</h2>
+          <h2 className="font-serif text-2xl font-bold tracking-tight text-awaj-red md:text-3xl">{title}</h2>
           {subtitle ? <p className="mt-2 text-sm text-navy-text/65">{subtitle}</p> : null}
           <div className="mt-3 h-px w-16 bg-gold/60" />
         </div>

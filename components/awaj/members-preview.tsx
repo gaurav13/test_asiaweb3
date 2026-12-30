@@ -20,7 +20,7 @@ export async function MembersPreview() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Our Network</p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-navy-text lg:text-4xl">Members</h2>
+            <h2 className="mt-2 font-serif text-3xl font-bold text-awaj-red lg:text-4xl">Members</h2>
             <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-navy-text/65">
               {members.length} organization{members.length === 1 ? "" : "s"} across corporates, startups, sponsors, and
               public partners.
@@ -28,7 +28,7 @@ export async function MembersPreview() {
           </div>
           <Link
             href="/members"
-            className="group inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="group inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-awaj-red"
           >
             View all members
             <ArrowRight className="h-4 w-4 text-gold transition-transform group-hover:translate-x-1" />

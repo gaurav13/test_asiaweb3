@@ -40,13 +40,13 @@ export function LogoMark({ size = 44 }: { size?: number }) {
       {/* Navy outer S */}
       <path
         d="M46 16c-3.5-4-9-6-15-6C18 10 10 17 10 26c0 8 6 12 15 14"
-        stroke="#061B33"
+        stroke="#051b33"
         strokeWidth="7"
         strokeLinecap="round"
       />
       <path
         d="M18 48c3.5 4 9 6 15 6 13 0 21-7 21-16 0-8-6-12-15-14"
-        stroke="#061B33"
+        stroke="#051b33"
         strokeWidth="7"
         strokeLinecap="round"
       />

@@ -100,7 +100,7 @@ export function ChangePassword() {
         ) : null}
 
         <div>
-          <Button type="submit" disabled={loading} className="rounded-full bg-navy text-white hover:bg-navy/90">
+          <Button type="submit" disabled={loading} className="rounded-full bg-navy text-white hover:bg-awaj-red">
             {loading ? "Updating..." : "Update password"}
           </Button>
         </div>

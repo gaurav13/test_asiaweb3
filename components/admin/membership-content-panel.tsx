@@ -129,7 +129,7 @@ export function MembershipContentPanel({
             Membership page.
           </p>
         </div>
-        <Button onClick={save} disabled={isPending} className="rounded-full bg-navy text-white hover:bg-navy/90">
+        <Button onClick={save} disabled={isPending} className="rounded-full bg-navy text-white hover:bg-awaj-red">
           {isPending ? "Saving..." : "Save content"}
         </Button>
       </div>
@@ -355,7 +355,7 @@ export function MembershipContentPanel({
       </section>
 
       <div className="mt-6 flex items-center gap-4">
-        <Button onClick={save} disabled={isPending} className="rounded-full bg-navy text-white hover:bg-navy/90">
+        <Button onClick={save} disabled={isPending} className="rounded-full bg-navy text-white hover:bg-awaj-red">
           {isPending ? "Saving..." : "Save content"}
         </Button>
         {saved && (
