@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { FallbackImg } from "@/components/awaj/fallback-img"
 import {
   ArrowLeft,
   ArrowRight,
@@ -224,16 +225,17 @@ export function EventDetail({ event }: { event: EventData }) {
                         <div className="awaj-marquee-track items-center gap-10 pr-10">
                           {loop.map((p, i) => {
                             const logo = resolveImageUrl(p.logoUrl)
-                            const inner = logo ? (
-                              <img
+                            const inner = (
+                              <FallbackImg
                                 src={logo}
                                 alt={p.name}
                                 className="h-10 w-auto max-w-[150px] object-contain opacity-80 transition-opacity hover:opacity-100"
+                                fallback={
+                                  <span className="whitespace-nowrap rounded-xl border border-gold/20 bg-beige/50 px-5 py-2.5 text-center font-serif text-base font-bold leading-tight tracking-tight text-navy/65 transition-colors hover:text-gold">
+                                    {p.name}
+                                  </span>
+                                }
                               />
-                            ) : (
-                              <span className="whitespace-nowrap rounded-xl border border-gold/20 bg-beige/50 px-5 py-2.5 text-center font-serif text-base font-bold leading-tight tracking-tight text-navy/65 transition-colors hover:text-gold">
-                                {p.name}
-                              </span>
                             )
                             return p.linkUrl ? (
                               <a
@@ -281,13 +283,16 @@ export function EventDetail({ event }: { event: EventData }) {
                   <div className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-gold/20 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
                     <span className="absolute inset-x-0 top-0 h-1 bg-gold/70" />
                     <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-beige ring-1 ring-gold/20">
-                      {photo ? (
-                        <img src={photo} alt={s.name} className="h-full w-full object-cover" />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center font-serif text-3xl font-bold text-gold">
-                          {s.name.charAt(0)}
-                        </div>
-                      )}
+                      <FallbackImg
+                        src={photo}
+                        alt={s.name}
+                        className="h-full w-full object-cover"
+                        fallback={
+                          <div className="flex h-full w-full items-center justify-center font-serif text-3xl font-bold text-gold">
+                            {s.name.charAt(0)}
+                          </div>
+                        }
+                      />
                     </div>
                     <div className="min-w-0 flex-1">
                       {s.badge ? (
@@ -301,13 +306,12 @@ export function EventDetail({ event }: { event: EventData }) {
                       </h3>
                       {s.role ? <p className="mt-0.5 text-sm font-medium leading-snug text-navy-text/70">{s.role}</p> : null}
                       {s.company ? <p className="text-sm leading-snug text-navy-text/50">{s.company}</p> : null}
-                      {companyLogo ? (
-                        <img
-                          src={companyLogo}
-                          alt={s.company || ""}
-                          className="mt-2 h-5 w-auto max-w-[100px] object-contain opacity-80"
-                        />
-                      ) : null}
+                      <FallbackImg
+                        src={companyLogo}
+                        alt={s.company || ""}
+                        className="mt-2 h-5 w-auto max-w-[100px] object-contain opacity-80"
+                        fallback={null}
+                      />
                     </div>
                   </div>
                 )
