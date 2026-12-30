@@ -11,14 +11,7 @@ type NavItem = { label: string; href?: string; children?: NavChild[] }
 
 const NAV: NavItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "About AWAJ",
-    children: [
-      { label: "Our Leadership", href: "/team" },
-      { label: "Membership", href: "/membership" },
-      { label: "Contact Us", href: "/contact" },
-    ],
-  },
+  { label: "Programs", href: "/programs" },
   {
     label: "Ecosystem",
     children: [
@@ -28,17 +21,16 @@ const NAV: NavItem[] = [
       { label: "Apply for Membership", href: "/membership/apply" },
     ],
   },
-  { label: "Programs", href: "/programs" },
   { label: "Events", href: "/events" },
-  { label: "News & Insights", href: "/news" },
   {
-    label: "Media",
+    label: "News & Media",
     children: [
+      { label: "News", href: "/news" },
       { label: "Media Coverage", href: "/media" },
       { label: "Image Gallery", href: "/gallery" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
-  { label: "Contact", href: "/contact" },
 ]
 
 function isActive(pathname: string, item: NavItem) {
