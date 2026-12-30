@@ -19,7 +19,8 @@
   --color-navy: #051b33;
   --color-navy-soft: #1e3a68;
   --color-navy-text: #10243d;
-  --color-gold: #b99355;
+  --color-gold: #051b33;
+  --color-gold-on-dark: #ffffff;
   --color-beige: #e8edf4;
   --color-awaj-red: #e81011;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -441,5 +442,19 @@
 @media (prefers-reduced-motion: reduce) {
   .awaj-marquee-track {
     animation: none;
+  }
+}
+
+/* The gold token is now navy; keep former gold accents readable on dark sections. */
+@layer utilities {
+  :where(.bg-navy, .bg-ink, .bg-navy-soft, .bg-navy-text) :is(.text-gold, .text-gold\/80, .text-gold\/90, .hover\:text-gold:hover) {
+    color: var(--color-gold-on-dark);
+  }
+  :where(.bg-navy, .bg-ink, .bg-navy-soft, .bg-navy-text) :is(.bg-gold) {
+    background-color: var(--color-gold-on-dark);
+    color: var(--color-navy);
+  }
+  :where(.bg-navy, .bg-ink, .bg-navy-soft, .bg-navy-text) :is(.border-gold, .border-gold\/30, .border-gold\/40, .border-gold\/50) {
+    border-color: color-mix(in oklab, var(--color-gold-on-dark) 40%, transparent);
   }
 }
